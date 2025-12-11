@@ -1,0 +1,49 @@
+<!--The content below is only a placeholder and can be replaced.-->
+
+
+<div class="drag-enable">
+  <label>WFH APPLICATION</label>
+</div>
+
+<div class="tab">
+  <button class="tablinks" (click)="tabEvent($event, 'Main')" id="defaultOpen">Main</button>
+  <button class="tablinks" (click)="tabEvent($event, 'Others')">Options</button>
+</div>
+
+<div id="Main" class="tabcontent">
+  <label>User: </label>
+  <input type="text" id="username" class="txt_user" [(ngModel)]="username">
+  <br>
+  <input type="button" (click)="logtime('IN')" value="I" [disabled]='disableTimeIn'>
+  <!-- <br> -->
+  <input type="button" (click)="logtime('LOUT')" value="B.O" [disabled]='disableTimeOutLunch'>
+  <!-- <br> -->
+  <input type="button" (click)="logtime('LIN')" value="B.I" [disabled]='disableTimeInLunch'>
+  <!-- <br> -->
+  <input type="button" (click)="logtime('OUT')" value="O" [disabled]='disableTimeOut'>
+  <!-- <br> -->
+  <input type="button" (click)="closeProgram()" value="Exit">
+  <input type="hidden" id="txt_interval"  [(ngModel)]="xinterval">
+  <!-- <input type="number" id="timeinterval">
+
+  <input type="button" (click)="start()" value="Start" [disabled]='disableStart'>
+  <input type="button" (click)="stop()" value="Stop" [disabled]='disableStop'> -->
+  <br>
+  <br>
+  <canvas id="canvas1"></canvas>
+  
+  <!-- <input type="button" (click)="webcamCapture()" value="Take a Photo"> -->
+</div>
+<div id = "Others" class="tabcontent">
+  <label>Reason:</label>
+  <textarea style="resize: none;" [(ngModel)]="txt_reason" id = "reason"></textarea>
+  <p class="last-log" *ngIf="visible">Reason Required</p>
+
+  <input type="checkbox"  class="chk" name="chk_cam" [checked]="chkstopcam" (change)= "chkstopcam = !chkstopcam" id="chk_cam"> <label class="chk" for="chk_cam">Camera</label>
+  <input type="checkbox" class="chk" name="chk_screen" [checked]="chkstopscreen" (change)= "chkstopscreen = !chkstopscreen" id="chk_screen"> <label class="chk" for="chk_screen">Screen</label>
+  <input style="margin-left: 1%;"type="button" (click)="stop()" [(ngModel)]="btn_stopcam" [disabled]='disableStop' id = "btn_stop">
+  <!-- <input type="button" (click)="stop()" [(ngModel)]="btn_stopscreen" [disabled]='disableStopScreen'> -->
+
+  <p class="last-log" id="screenshot">Screenshot</p>
+  <p class="last-log" id="snapshot">Snapshot</p>
+</div>

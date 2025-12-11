@@ -1,0 +1,59 @@
+* Find all require .js file in vscode to convert to .jsc when production mode.
+  - Find: require\((.*(?=\/)\/)((.*))\.(js)'\)
+  - Replace: require($1$2.jsc')
+    - exclude node_modules
+    - include source folder
+
+* Copy files compiled to another directory
+robocopy nodejsbackend ../nodejsbackend /S /xd node_modules /xf *.js
+
+* Generate model automatic
+sequelize-auto -o "./models/lst_respos" -d lst_respos -h localhost -u root -p 3306 -x Lstv@2016 -e mysql
+
+
+\b(\d+[A-zA-z]\w+):
+_$1
+\b(\d+\w+):
+_$0
+
+Find & replace field name start with number
+\b(\d+\w+):
+
+// User/ Userfile Hook
+const { UserfileEncryptor } = require('../../controllers/_app.jsc');
+hooks: {
+    beforeBulkCreate: async function (user) {
+    for (const usr of user) {
+        usr.usrpwd = await UserfileEncryptor(usr.usrpwd);
+    }
+    },
+    beforeBulkUpdate: async function (user) {
+    // eslint-disable-next-line require-atomic-updates
+    user.usrpwd = await UserfileEncryptor(user.attributes.usrpwd);
+    }
+},
+tableName: 'userfile'
+
+// Create seeder
+npm run sequelize:acc:seed:all -- --name test
+
+
+.sequelize-[module] file
+const path = require('path');
+
+module.exports = {
+    "config": path.resolve('./config', 'config.js'),
+    "models-path": path.resolve('./models/'),
+    "seeders-path": path.resolve('./seeders/acc'),
+    "migrations-path": path.resolve('./migrations/acc')
+ };
+
+ package.json script
+ "acc:migrate": "sequelize --options-path ./.sequelize-acc --env acc db:migrate",
+    "acc:migrate:undo": "sequelize --options-path ./.sequelize-acc --env acc db:migrate:undo",
+    "acc:seed:gen": "sequelize --options-path ./.sequelize-acc --env acc seed:generate",
+    "acc:migration:gen": "sequelize --options-path ./.sequelize-acc --env acc migration:generate",
+
+
+// Add to POS file (Restaurant Pos)
+router.get('/reading', require('../../controllers/_app.jsc').Reading);

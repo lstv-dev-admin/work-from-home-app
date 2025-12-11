@@ -1,0 +1,29 @@
+.drag-enable {
+    -webkit-app-region: drag;
+    padding-left: 2%;
+    width: -webkit-fill-available;
+  }
+
+  p{
+      font-weight: bold;
+  }
+
+  .content{
+      height: 250px;
+      overflow: auto;
+      border: 1px solid #cccccc;
+      padding: 2%;
+      background-color: white;
+  }
+
+  .btn{
+      text-align: center;
+      margin-top: 2%;
+  }
+  button{
+      margin-left: 1%;
+  }
+  
+  *{
+    font-family: Roboto,Helvetica Neue,sans-serif;
+  }

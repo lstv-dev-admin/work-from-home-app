@@ -1,0 +1,16 @@
+.drag-enable {
+  -webkit-app-region: drag;
+  background-color: grey;
+  color: white;
+  width: -webkit-fill-available;
+  padding: 1%;
+}
+
+body:hover {
+    background-color: unset;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+}

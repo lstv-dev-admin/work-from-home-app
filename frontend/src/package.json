@@ -1,0 +1,20 @@
+{
+    "name": "screenshot-app",
+    "main": "index.html",
+    "version": "1.0.0",
+    "dependencies": {
+    },
+    "window": {
+        "title": "Test NW.js App",
+        "width": 500,
+        "height": 400,
+        "icon": "icon.png",
+        "toolbar": false,
+        "frame": false,
+        "resizable": false,
+        "show_in_taskbar": false,
+        "position": "center",
+        "transparent": true,
+        "always_on_top": true
+    }
+}
